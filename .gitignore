@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.log
+sessions.json
+active.json
+confirmed
+approved-display-profile.json
+pc.cfg
+pc.spr
+*.zip
+.DS_Store
+Thumbs.db
