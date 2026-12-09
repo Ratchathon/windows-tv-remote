@@ -1,0 +1,100 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#19171c"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.png"><title>Ryu TV</title>
+<style>:root{color-scheme:dark;--ink:#f2f5fa;--muted:#acb8c9;--surface:#202936;--line:#3b4655}*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;max-width:510px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) clamp(18px,5vw,28px) max(30px,env(safe-area-inset-bottom));color:var(--ink);background:radial-gradient(ellipse at 90% 0%,#243448,transparent 460px),#0c121b}h1{font-size:36px;line-height:1.18;letter-spacing:-.035em;font-weight:650;margin:4px 0}h2,summary{font-size:19px;font-weight:600;margin:0 0 14px}#state{color:#bccadc;margin:6px 0 24px}button,input,select{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;min-height:46px}button{touch-action:manipulation}button:active{background:#47596d}button:focus-visible,input:focus-visible{outline:3px solid #a5d6ff;outline-offset:2px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}main>section{padding:22px 0;border-bottom:1px solid var(--line)}#pad{width:min(68vw,250px);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);margin:0 auto 22px;padding:6px;border-radius:50%;border:1px solid #515e6e;background:linear-gradient(155deg,#333e4d,#1c2430)}#pad button{background:none;border:0;font-size:26px;border-radius:50%;padding:0}#pad button:first-child,#pad button:last-child{grid-column:2}#pad button:nth-child(2){grid-column:1}#pad button:nth-child(3){background:#dce4ec;color:#182431;font-size:18px;font-weight:650}#pad button:active{background:#55677b}#apps{grid-template-columns:repeat(2,minmax(0,1fr))}#apps button{height:76px;display:grid;place-items:center;background:#182332}#apps img{display:block;width:100%;max-width:108px;height:35px;object-fit:contain}#apps button[data-c="chrome"] img,#apps button[data-c="opera"] img{height:37px;width:37px;filter:invert(1)}#apps button[data-c="disney"] img,#apps button[data-c="hbo"] img,#apps button[data-c="prime"] img{filter:brightness(0) invert(1)}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:9px 0 16px}.choices label{position:relative}.choices input{position:absolute;opacity:0;width:1px;height:1px}.choices span{display:grid;place-items:center;min-height:46px;padding:7px 5px;text-align:center;border:1px solid var(--line);border-radius:11px;background:var(--surface);font-size:13px}.choices input:checked+span{background:#dce4ec;color:#142030}.choices input:focus-visible+span{outline:3px solid #a5d6ff;outline-offset:2px}#touch{display:grid;place-items:center;touch-action:none;height:142px;background:#202c3a;border:1px solid var(--line);border-radius:16px;color:#d4deeb;margin-bottom:12px}input[type=range]{width:100%;accent-color:#bad5ef}input{max-width:100%}#typing{display:grid;gap:10px;margin-bottom:16px}#typing input{width:100%;background:#131b26}#typing button[type=submit]{background:#dce4ec;color:#142030}#typing .grid{grid-template-columns:repeat(2,1fr)}#keep{margin-top:14px;width:100%}#media{margin-bottom:16px;grid-template-columns:repeat(6,minmax(0,1fr))}#media button{grid-column:span 2}#media button:nth-last-child(-n+2){grid-column:span 3}#retry{background:transparent;color:var(--muted)}#pair input{width:100%;margin:8px 0}</style><h1>Ryu TV</h1><p id="state" aria-live="polite">กำลังเชื่อมต่อ…</p><form id="pair"><label>PIN จากหน้าจอทีวี <input id="pin" inputmode="numeric" maxlength="6" required></label><button>จับคู่</button></form><main hidden>
+<div class="grid"><button data-c="tv">โหมดทีวี</button><button data-c="pc">โหมดพีซี</button><button data-c="home">หน้าหลัก</button></div><button id="keep" data-c="confirm" hidden>เห็นภาพแล้ว · ใช้โหมดทีวีต่อ</button>
+
+<section><h2>รีโมต</h2><div id="pad"></div><div class="grid" id="media"></div><label>ระดับเสียง<input type="range" id="volume" min="0" max="100"></label></section><section><h2>แอปและเบราว์เซอร์</h2><div class="grid" id="apps"></div></section>
+<section><h2>แป้นพิมพ์และทัชแพด</h2><form id="typing"><span>ส่งไปยัง</span><div class="choices" role="group" aria-label="ตำแหน่งข้อความ"><label><input type="radio" name="editMode" value="address" checked><span>เว็บ / ค้นหา</span></label><label><input type="radio" name="editMode" value="replace"><span>แทนข้อความ</span></label><label><input type="radio" name="editMode" value="text"><span>แทรกข้อความ</span></label></div><input id="words" maxlength="300" aria-label="ข้อความ" placeholder="เว็บไซต์หรือคำค้น" required><button type="submit">ส่งไปยังเบราว์เซอร์</button><div class="grid"><button type="button" data-c="erase">ลบหนึ่งตัว</button><button type="button" data-c="enter">Enter</button></div></form><div id="touch">ลากเพื่อเลื่อนเมาส์ · แตะเพื่อคลิก</div><button id="su">เลื่อนขึ้น</button> <button id="sd">เลื่อนลง</button></section>
+<section><h2>ตั้งเวลาพักและปิดพีซี</h2><div class="choices" role="group" aria-label="เวลาพักเครื่อง"><label><input type="radio" name="minutes" value="15" checked><span>15 นาที</span></label><label><input type="radio" name="minutes" value="30"><span>30 นาที</span></label><label><input type="radio" name="minutes" value="60"><span>60 นาที</span></label></div><button id="sleepBtn">พักเครื่อง</button> <button data-c="cancel">ยกเลิกเวลา</button><p><button id="off">ปิดพีซี…</button></p></section></main><p id="error" role="alert"></p><button id="retry">เชื่อมต่อใหม่</button>
+<dialog id="confirmScreen"><h2>เห็นภาพบนทีวีแล้วหรือยัง?</h2><p>ยืนยันครั้งเดียวสำหรับผังจอนี้ หากไม่ยืนยัน ระบบจะคืนจอพีซีภายใน 25 วินาที</p><button id="acceptScreen" autofocus>เห็นภาพแล้ว ใช้โหมดทีวี</button> <button id="restoreScreen">คืนจอพีซี</button></dialog>
+<style>#confirmScreen{color:#f2f5fa;background:#17212e;border:1px solid #536173;border-radius:16px;padding:24px;max-width:min(90vw,520px)}#confirmScreen::backdrop{background:#080c12ce}</style><script>
+const confirmScreen=document.getElementById('confirmScreen'),acceptScreen=document.getElementById('acceptScreen'),restoreScreen=document.getElementById('restoreScreen');
+function syncScreen(pending){if(pending&&!confirmScreen.open)confirmScreen.showModal();if(!pending&&confirmScreen.open)confirmScreen.close()}
+confirmScreen.oncancel=e=>e.preventDefault();
+
+const $=id=>document.getElementById(id),main=document.querySelector('main');
+function buttons(id,entries){for(const [name,label] of Object.entries(entries)){const b=document.createElement('button');b.dataset.c=name;b.textContent=label;$(id).append(b)}}
+const appLogos={youtube:'youtube',netflix:'netflix',prime:'prime-video',disney:'disney-plus',hbo:'hbo-max',spotify:'spotify',chrome:'chrome',opera:'opera'};
+for(const [name,logo] of Object.entries(appLogos)){
+ const button=document.createElement('button');
+ button.dataset.c=name;
+ button.setAttribute('aria-label',({prime:'Prime Video',disney:'Disney+',hbo:'HBO Max'}[name]||name));
+ const image=document.createElement('img');
+ image.src='/logos/'+logo+'.svg';image.alt='';image.loading='lazy';
+ button.append(image);$('apps').append(button)
+}
+buttons('pad',{up:'↑',left:'←',ok:'OK',right:'→',down:'↓'});
+buttons('media',{back:'ย้อนกลับ',play:'เล่น / พัก',full:'เต็มจอวิดีโอ',mute:'ปิดเสียง',next:'ถัดไป'});
+async function request(path,data){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':localStorage.ryu||''},body:JSON.stringify(data)});if(!r.ok){if(r.status===401){delete localStorage.ryu;main.hidden=true;$('pair').hidden=false}throw Error(({401:'กรุณาจับคู่ใหม่',403:'ตรวจ PIN หรือโหลดหน้าทีวีใหม่',429:'ลองอีกครั้งในหนึ่งนาที'})[r.status]||'ทำรายการไม่สำเร็จ')}return r.json()}
+acceptScreen.onclick=()=>act(()=>cmd('confirm'));restoreScreen.onclick=()=>act(()=>cmd('pc'));
+const cmd=(name,value)=>request('/control',{name,value});
+async function refresh(){if(!localStorage.ryu){$('state').textContent='รอจับคู่';return}try{const s=await cmd('status');main.hidden=false;$('pair').hidden=true;$('keep').hidden=true;syncScreen(s.pending);$('state').textContent='เชื่อมต่อแล้ว · '+s.mode+(s.timer?' · พักใน '+Math.ceil(s.timer/60)+' นาที':'')}catch(e){$('state').textContent='ขาดการเชื่อมต่อ'}}
+async function act(fn){try{$('error').textContent='';await fn();await refresh()}catch(e){$('error').textContent=e.message}}
+$('pair').onsubmit=e=>{e.preventDefault();act(async()=>{localStorage.ryu=(await request('/pair',{code:$('pin').value})).token})};
+document.onclick=e=>{const button=e.target.closest('button[data-c]');if(button)act(()=>cmd(button.dataset.c))};
+$('retry').onclick=refresh;$('volume').onchange=e=>act(()=>cmd('volume',+e.target.value));
+$('sleepBtn').onclick=()=>act(()=>cmd('sleep',+document.querySelector('input[name=minutes]:checked').value));
+$('off').onclick=()=>act(async()=>{const a=await cmd('shutdown-request');if(confirm('ปิด Windows PC ตอนนี้?'))await cmd('shutdown',a.challenge)});
+$('typing').onsubmit=e=>{e.preventDefault();act(()=>cmd('text',$('words').value))};
+$('su').onclick=()=>act(()=>cmd('scroll',120));$('sd').onclick=()=>act(()=>cmd('scroll',-120));
+let pointer=null,dx=0,dy=0,sending=false;
+const t=$('touch');
+async function flushMove(){
+ if(sending)return;
+ sending=true;
+ try{
+  while(dx||dy){
+   const x=Math.max(-500,Math.min(500,dx)),y=Math.max(-500,Math.min(500,dy));
+   dx-=x;dy-=y;await cmd('move',[x,y]);
+  }
+ }catch(e){dx=dy=0;$('error').textContent=e.message}
+ finally{sending=false}
+}
+function startInput(id,x,y){
+ if(pointer)return;
+ pointer={id,x:Math.round(x),y:Math.round(y),drag:false};
+}
+function moveInput(id,x,y){
+ if(!pointer||pointer.id!==id)return;
+ x=Math.round(x);y=Math.round(y);
+ const stepX=x-pointer.x,stepY=y-pointer.y;
+ if(!pointer.drag&&Math.hypot(stepX,stepY)<4)return;
+ pointer.drag=true;
+ const gain=innerWidth<500?2:1;
+ dx+=Math.round(stepX*gain);dy+=Math.round(stepY*gain);
+ pointer.x=x;pointer.y=y;
+ flushMove()
+}
+function endInput(id,x,y){
+ if(!pointer||pointer.id!==id)return;
+ moveInput(id,x,y);
+ if(!pointer.drag)act(()=>cmd('click'));
+ pointer=null
+}
+t.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch')return;
+ startInput(e.pointerId,e.clientX,e.clientY);
+ t.setPointerCapture(e.pointerId)
+});
+t.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')moveInput(e.pointerId,e.clientX,e.clientY)});
+t.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')endInput(e.pointerId,e.clientX,e.clientY)});
+t.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')pointer=null});
+t.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1)return;
+ const finger=e.touches[0];
+ startInput('touch-'+finger.identifier,finger.clientX,finger.clientY);
+ e.preventDefault()
+},{passive:false});
+t.addEventListener('touchmove',e=>{
+ if(e.touches.length!==1)return;
+ const finger=e.touches[0];
+ moveInput('touch-'+finger.identifier,finger.clientX,finger.clientY);
+ e.preventDefault()
+},{passive:false});
+t.addEventListener('touchend',e=>{
+ const finger=e.changedTouches[0];
+ if(finger)endInput('touch-'+finger.identifier,finger.clientX,finger.clientY);
+ e.preventDefault()
+},{passive:false});
+t.addEventListener('touchcancel',()=>pointer=null,{passive:false});
+refresh();setInterval(refresh,3000)
+</script></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ryu TV</title>
+<style>:root{color-scheme:dark;--ink:#f2f4f8;--muted:#aeb9c7;--line:#343d49}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font:clamp(18px,1.55vw,30px)/1.45 "Segoe UI",Tahoma,sans-serif;background:#0a1019;isolation:isolate}body::before{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse 54% 25% at 83% 12%,#89969d89,transparent 75%),radial-gradient(ellipse 68% 29% at 78% 20%,#456b857d,transparent 82%),linear-gradient(168deg,#101923 5%,#202e40 34%,#101823 49%,#090e15 82%)}header,main{width:min(88%,1700px);margin:auto}header,aside{display:flex;align-items:center;gap:.65em}header{padding:3.7vh 0;justify-content:space-between;border-bottom:1px solid #ffffff24}header strong{font-size:1.35em;letter-spacing:-.035em}header strong i{font-style:normal}header time{font-variant-numeric:tabular-nums;color:#e0e5eb;margin:0 .55em}button,a,summary{font:inherit;cursor:pointer}button{color:var(--ink);background:#202a38;border:1px solid #465161;border-radius:12px;padding:.55em 1em}header button{font-size:.83em}h1{font-weight:520;font-size:clamp(40px,4.6vw,88px);letter-spacing:-.035em;margin:5vh 0 2.4vh}nav{display:grid;max-width:clamp(720px,55vw,1080px);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.6vw,32px)}nav a{display:grid;place-items:center;position:relative;color:var(--word);text-decoration:none;height:clamp(96px,13.6vh,170px);background:var(--tile);border-radius:16px;font-weight:700;font-size:1.52em;letter-spacing:-.035em;transition:transform .18s ease,outline-color .18s ease}a:nth-child(1){--tile:#f5f3ee;--word:#17191d}a:nth-child(2){--tile:#30161e;--word:#ff797d}a:nth-child(3){--tile:#102c41;--word:#8ddaff}a:nth-child(4){--tile:#1b3454;--word:#f0f4ff}a:nth-child(5){--tile:#292539;--word:#ece7ff}a:nth-child(6){--tile:#173a2c;--word:#a3f2bd}:focus-visible{outline:4px solid #f7fbff;outline-offset:5px}nav a:focus-visible{transform:scale(1.025)}h2{font-size:.86em;color:#bdc7d3;font-weight:550;margin:0 0 .6em}.shelf{display:flex;gap:clamp(22px,4vw,88px);align-items:flex-start;margin:3.5vh 0}.shelf section+section{border-left:1px solid var(--line);padding-left:4vw}#status{color:var(--muted);min-height:1em}dialog{border:1px solid #465161;border-radius:22px;background:#151e29;color:var(--ink);padding:2em;text-align:center}dialog::backdrop{background:#060a10d9}dialog img{width:190px}dialog summary{display:none}dialog details{margin-bottom:1em}
+@media(max-width:680px){header,main{width:90%}header{flex-wrap:wrap}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf{flex-wrap:wrap}.shelf section+section{border:0;padding:0}}
+@media(prefers-reduced-motion:reduce){nav a{transition:none}nav a:focus-visible{transform:none}}</style>
+<header><strong><i>Ryu</i> TV</strong><aside><button id="pairRemote">จับคู่ iPhone</button><time></time><button id="full">เต็มจอ</button></aside></header>
+<main><dialog id="pairDialog"><h2>จับคู่ iPhone</h2><div id="pairBody"></div><button id="closePair">ปิด</button></dialog><h1>เลือกดู</h1><nav aria-label="สตรีมมิง"><a href="https://www.youtube.com/">YouTube</a><a href="https://www.netflix.com/">Netflix</a><a href="https://www.primevideo.com/">Prime Video</a><a href="https://www.disneyplus.com/">Disney+</a><a href="https://www.hbomax.com/">HBO Max</a><a href="https://open.spotify.com/">Spotify</a></nav>
+<div class="shelf"><section><h2>เบราว์เซอร์</h2><aside><button data-app="chrome">Chrome</button><button data-app="opera">Opera</button></aside></section><section><h2>หน้าจอ</h2><aside><button onclick="localAction('tv')">โหมดทีวี</button><button onclick="localAction('pc')">คืนจอพีซี</button></aside></section></div><p id="status" role="status"></p></main>
+<dialog id="confirmScreen"><h2>เห็นภาพบนทีวีแล้วหรือยัง?</h2><p>ยืนยันครั้งเดียวสำหรับผังจอนี้ หากไม่ยืนยัน ระบบจะคืนจอพีซีภายใน 25 วินาที</p><button id="acceptScreen" autofocus>เห็นภาพแล้ว ใช้โหมดทีวี</button> <button id="restoreScreen">คืนจอพีซี</button></dialog>
+<style>#confirmScreen{color:#f2f5fa;background:#17212e;border:1px solid #536173;border-radius:16px;padding:24px;max-width:min(90vw,520px)}#confirmScreen::backdrop{background:#080c12ce}</style><script>
+const confirmScreen=document.getElementById('confirmScreen'),acceptScreen=document.getElementById('acceptScreen'),restoreScreen=document.getElementById('restoreScreen');
+function syncScreen(pending){if(pending&&!confirmScreen.open)confirmScreen.showModal();if(!pending&&confirmScreen.open)confirmScreen.close()}
+confirmScreen.oncancel=e=>e.preventDefault();
+
+async function localAction(name){const r=await fetch('/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});statusLine.textContent=r.ok?'เรียบร้อย':'ทำรายการไม่ได้';if(name==='revoke')location.reload()}
+const marker=location.hash.match(/^#screen=([0-9a-f]{16})$/);
+if(marker) document.title='Ryu TV '+marker[1];
+const statusLine=document.querySelector('#status');
+function clock(){document.querySelector('time').textContent=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}
+clock();setInterval(clock,1000);
+const pairing=document.querySelector("details");
+if(pairing){pairBody.append(pairing);pairing.open=true}
+pairRemote.onclick=()=>pairDialog.showModal();
+closePair.onclick=()=>pairDialog.close();
+full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{statusLine.textContent='กด F11 เพื่อเปิดเต็มจอ'}};
+for(const button of document.querySelectorAll('[data-app]'))button.onclick=async()=>{
+ try{const result=await fetch('/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:button.dataset.app})});if(!result.ok)throw Error();statusLine.textContent='เปิด '+button.textContent+' แล้ว'}catch{statusLine.textContent='เปิดเบราว์เซอร์ไม่ได้ กรุณาเริ่มจาก Start-Ryu-TV.cmd'}
+};
+setInterval(async()=>{const b=document.getElementById('pairCode');if(!b||!pairDialog.open)return;try{const r=await fetch('/pair-info');b.textContent=(await r.json()).pin}catch{b.textContent='—'}},3000);
+acceptScreen.onclick=async()=>{await localAction('confirm');await updateDisplay()};restoreScreen.onclick=async()=>{await localAction('pc');await updateDisplay()};
+const keepDisplay=document.querySelector("button[onclick*=confirm]");
+async function updateDisplay(){
+ if(!keepDisplay)return;
+ try{
+  const response=await fetch('/control',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'status'})});
+  if(!response.ok)return;
+  const state=await response.json();
+  keepDisplay.hidden=true;syncScreen(state.pending);
+ }catch{}
+}
+if(keepDisplay)keepDisplay.hidden=true;
+updateDisplay();setInterval(updateDisplay,2500);
+document.querySelector('a').focus();
+document.addEventListener('keydown',event=>{
+ const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+ if(!directions[event.key])return;
+ event.preventDefault();
+ const [dx,dy]=directions[event.key],origin=document.activeElement.getBoundingClientRect();
+ let best=null,score=Infinity;
+ const scope=confirmScreen.open?confirmScreen:(pairDialog.open?pairDialog:document);
+ for(const item of scope.querySelectorAll('a,button,summary')){ if(!item.getClientRects().length)continue;
+ const rect=item.getBoundingClientRect(),x=rect.x+rect.width/2-origin.x-origin.width/2,y=rect.y+rect.height/2-origin.y-origin.height/2;
+ const forward=x*dx+y*dy,side=Math.abs(x*dy-y*dx);
+ if(forward>1 && forward+side*3<score){best=item;score=forward+side*3}
+ }
+ best?.focus()
+});
+</script></html>
