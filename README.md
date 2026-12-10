@@ -137,6 +137,7 @@ flowchart LR
 
 | File | Responsibility |
 | --- | --- |
+| `standby.py` | Quiet login startup with network retry |
 | `agent.py` | HTTP routes, pairing, command validation, timers, emergency hotkey, agent lifecycle |
 | `modes.py` | Persistent display/audio profiles, confirmation, serialized switches, recovery watchdog |
 | `display_transaction.py` | Single display transaction using QueryDisplayConfig / SetDisplayConfig |
@@ -197,7 +198,7 @@ py -3 verify_remote.py
 
 ## Start at login and uninstall
 
-Enable launch at login
+Enable quiet standby after Windows sign-in. The remote starts in the background and waits for network readiness; Chrome opens when requested through the remote or start script. Windows must be signed in to control the interactive desktop.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Login.ps1

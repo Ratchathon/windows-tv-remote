@@ -194,6 +194,12 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as exc:
             self.reply(400,{"error":str(exc)[:160]})
 
+def keep_awake():
+    while True:
+        flags=0x80000003 if modes.ACTIVE.exists() else 0x80000000
+        ctypes.windll.kernel32.SetThreadExecutionState(flags)
+        time.sleep(3)
+
 def hotkey():
     import ctypes.wintypes as wt
     if user.RegisterHotKey(None,1,7,123):
@@ -209,7 +215,7 @@ if __name__=="__main__":
     mutex=kernel.CreateMutexW(None,False,"Local\\RyuTVInteractiveAgent")
     if not mutex: raise ctypes.WinError()
     if ctypes.get_last_error()==183:
-        launch(LOCAL)
+        if "--standby" not in sys.argv: launch(LOCAL)
         sys.exit(0)
     class AgentServer(ThreadingHTTPServer):
         allow_reuse_address=False
@@ -223,14 +229,15 @@ if __name__=="__main__":
         from urllib.request import urlopen
         with urlopen(LOCAL,timeout=3) as response:
             if b"<title>Ryu TV</title>" not in response.read(8192): raise RuntimeError("Port 8765 is in use")
-        launch(LOCAL)
+        if "--standby" not in sys.argv: launch(LOCAL)
         sys.exit(0)
     modes.restore()
     atexit.register(modes.restore)
     threading.Thread(target=hotkey,daemon=True).start()
-    ctypes.windll.kernel32.SetThreadExecutionState(0x80000003)
+    threading.Thread(target=keep_awake,daemon=True).start()
     from tv_exit import run as show_exit
     threading.Thread(target=show_exit,args=(LOCAL,),daemon=True).start()
-    threading.Thread(target=launch,args=(LOCAL,),daemon=True).start()
+    if "--standby" not in sys.argv:
+        threading.Thread(target=launch,args=(LOCAL,),daemon=True).start()
     try: server.serve_forever()
     finally: server.server_close()
